@@ -40,6 +40,23 @@ This project combines a Streamlit frontend, a FastAPI backend, MongoDB Atlas sto
 
 The project is structured into a modern, decoupled architecture:
 
+### React frontend migration
+
+INNERGLOW now includes a separate React + Vite frontend in [`frontend/`](./frontend/). The existing Streamlit application remains available at [`src/frontend/app.py`](./src/frontend/app.py) as a legacy frontend while the migration is verified.
+
+The React shell includes the animated INNERGLOW landing experience, dark/light theme persistence, responsive feature sections, authentication wired to FastAPI, and an authenticated companion/mood workspace wired to the existing API endpoints.
+
+Run it locally:
+
+```bash
+cd frontend
+npm install
+copy .env.example .env
+npm run dev
+```
+
+Set `VITE_API_BASE_URL` in `frontend/.env` to the FastAPI URL. Build for deployment with `npm run build`; output is written to `frontend/dist/`.
+
 ### 1. Frontend (Streamlit UI)
 Located in `src/frontend/app.py`. It handles all user interactions, session management, and visual data plotting (using Plotly). It communicates exclusively with the FastAPI backend via RESTful HTTP calls.
 
@@ -63,7 +80,8 @@ Stores document data in 4 main collections within the `mental_health_companion` 
 | Domain | Technologies Used |
 | --- | --- |
 | Backend API | Python 3.11, FastAPI, Uvicorn, Pydantic, Motor, Passlib, python-jose |
-| Frontend UI | Streamlit, Requests, Plotly, Pandas |
+| Frontend UI | React, Vite, TypeScript, Tailwind CSS, Framer Motion, Axios, Recharts |
+| Legacy UI | Streamlit, Requests, Plotly, Pandas |
 | Machine learning and NLP | HuggingFace Transformers, PyTorch, scikit-learn |
 | Database | MongoDB Atlas, PyMongo, Motor |
 | Infrastructure | Docker, Render, Streamlit Community Cloud |
