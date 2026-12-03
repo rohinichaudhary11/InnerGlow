@@ -1,11 +1,11 @@
-# How to Run Mental Health Companion in VS Code
+# How to Run INNERGLOW in VS Code
 
 ## Method 1: Using VS Code Debug/Launch (Easiest)
 
 ### Step 1: Open the Project
 1. Open VS Code
 2. File → Open Folder
-3. Select: `AI-Powered Personalized Mental Health Companion`
+3. Select: `INNERGLOW`
 
 ### Step 2: Install Recommended Extensions
 VS Code will prompt you to install recommended extensions. Click "Install All" or install:
@@ -176,7 +176,7 @@ Or use the Test Explorer (install Python Test Explorer extension).
 ## Project Structure in VS Code
 
 ```
-📁 AI-Powered Personalized Mental Health Companion
+📁 INNERGLOW
 ├── 📁 src/
 │   ├── 📁 api/          → FastAPI backend
 │   ├── 📁 frontend/     → Streamlit frontend

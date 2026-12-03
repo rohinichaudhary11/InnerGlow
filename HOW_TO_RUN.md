@@ -1,4 +1,4 @@
-# How to Run the Mental Health Companion
+# How to Run INNERGLOW
 
 ## Quick Start (Easiest Method)
 
@@ -15,7 +15,7 @@
 
 Open a terminal/command prompt and run:
 ```bash
-cd "c:\Users\atuln\Desktop\AI-Powered Personalized Mental Health Companion"
+cd "C:\Users\hp\Downloads\InnerGlow"
 python -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 ```
 
@@ -31,7 +31,7 @@ Demo mode activated! Using keyword-based emotion detection.
 
 Open a **NEW** terminal/command prompt and run:
 ```bash
-cd "c:\Users\atuln\Desktop\AI-Powered Personalized Mental Health Companion"
+cd "C:\Users\hp\Downloads\InnerGlow"
 streamlit run src/frontend/app.py
 ```
 
@@ -51,7 +51,7 @@ Local URL: http://localhost:8501
 
 ### Check API
 Open in browser: http://localhost:8000
-- Should show: `{"message":"Mental Health Companion API",...}`
+- Should show: `{"message":"INNERGLOW API",...}`
 
 Or check health: http://localhost:8000/healthcheck
 - Should show: `{"status":"healthy","model_loaded":true,...}`

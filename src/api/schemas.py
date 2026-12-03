@@ -1,5 +1,5 @@
 """
-Pydantic models (request / response schemas) for the Mental Health Companion API.
+Pydantic models (request / response schemas) for the INNERGLOW API.
 """
 
 from datetime import datetime, timezone

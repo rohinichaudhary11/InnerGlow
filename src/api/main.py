@@ -90,7 +90,7 @@ async def lifespan(app: FastAPI):
     yield
 
     # Shutdown
-    logger.info("Shutting down Mental Health Companion API...")
+    logger.info("Shutting down INNERGLOW API...")
     await close_client()
 
 

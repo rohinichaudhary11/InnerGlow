@@ -1,9 +1,9 @@
 # Project Structure
 
-Complete overview of the Mental Health Companion project structure.
+Complete overview of the INNERGLOW project structure.
 
 ```
-AI-Powered Personalized Mental Health Companion/
+InnerGlow/
 │
 ├── data/                          # Data directory
 │   ├── raw/                      # Raw datasets (CSV files)

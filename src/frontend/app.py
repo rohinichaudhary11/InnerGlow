@@ -377,7 +377,7 @@ def display_innerglow_sidebar():
 
 def display_sidebar():
     """Display sidebar with information and controls."""
-    st.sidebar.title("💚 Mental Health Companion")
+    st.sidebar.title("INNERGLOW")
     st.sidebar.markdown("---")
     
     # API status
@@ -741,7 +741,7 @@ def main():
 
     # Header
     st.markdown(
-        '<h1 class="main-header">💚 AI-Powered Mental Health Companion</h1>',
+        '<h1 class="main-header">INNERGLOW · AI-Powered Emotional Wellness</h1>',
         unsafe_allow_html=True,
     )
 

@@ -1,5 +1,5 @@
 @echo off
-echo Starting AI Mental Health Companion...
+echo Starting INNERGLOW...
 
 call venv\Scripts\activate
 

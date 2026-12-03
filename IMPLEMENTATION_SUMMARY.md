@@ -1,6 +1,6 @@
 # Implementation Summary
 
-This document summarizes the complete implementation of the AI-Powered Personalized Mental Health Companion as described in the research paper.
+This document summarizes the complete implementation of INNERGLOW as described in the research paper.
 
 ## ✅ Completed Components
 

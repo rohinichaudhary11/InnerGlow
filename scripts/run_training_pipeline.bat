@@ -1,7 +1,7 @@
 @echo off
 REM Complete training pipeline script for Windows
 
-echo === Mental Health Companion Training Pipeline ===
+echo === INNERGLOW Training Pipeline ===
 
 REM Step 1: Download data (if needed)
 echo Step 1: Checking dataset...

@@ -1,7 +1,7 @@
 ## MongoDB Schema Design (Reference)
 
 This document describes recommended MongoDB collections for a production deployment
-of the AI-Powered Personalized Mental Health Companion. The current demo uses
+of the INNERGLOW emotional wellness platform. The current demo uses
 in-memory stores; these schemas are meant as a blueprint when wiring MongoDB.
 
 ### 1. `users`

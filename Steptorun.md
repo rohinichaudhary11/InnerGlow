@@ -1,5 +1,5 @@
 For Backend
-cd "C:\Users\atuln\Desktop\AI-Powered Personalized Mental Health Companion"
+cd "C:\Users\hp\Downloads\InnerGlow"
 .\venv\Scripts\Activate.ps1
 uvicorn src.api.main:app --host 0.0.0.0 --port 8000
 
@@ -9,13 +9,13 @@ Crt + SHIFT + 5
 
 
 For Frontend
-cd "C:\Users\atuln\Desktop\AI-Powered Personalized Mental Health Companion"
+cd "C:\Users\hp\Downloads\InnerGlow"
  .\venv\Scripts\Activate.ps1
  streamlit run src/frontend/app.py
 
 
 
- 📁 AI-Powered Personalized Mental Health Companion
+ 📁 INNERGLOW
 ├── 📁 src/
 │   ├── 📁 api/          → FastAPI backend
 │   ├── 📁 frontend/     → Streamlit frontend

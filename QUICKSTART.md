@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-Get the Mental Health Companion up and running in minutes!
+Get INNERGLOW up and running in minutes!
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ Get the Mental Health Companion up and running in minutes!
 
 ```bash
 # Clone or navigate to project directory
-cd "AI-Powered Personalized Mental Health Companion"
+cd "InnerGlow"
 
 # Create virtual environment
 python -m venv venv

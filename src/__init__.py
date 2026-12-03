@@ -1,4 +1,4 @@
-"""Mental Health Companion package."""
+"""INNERGLOW package."""
 
 __version__ = "1.0.0"
 

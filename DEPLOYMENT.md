@@ -1,6 +1,6 @@
 # Deployment Guide
 
-This guide covers deployment options for the Mental Health Companion system.
+This guide covers deployment options for the INNERGLOW system.
 
 ## Local Development
 

@@ -3,7 +3,7 @@
 
 set -e  # Exit on error
 
-echo "=== Mental Health Companion Training Pipeline ==="
+echo "=== INNERGLOW Training Pipeline ==="
 
 # Step 1: Download data (if needed)
 echo "Step 1: Checking dataset..."

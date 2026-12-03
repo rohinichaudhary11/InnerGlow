@@ -1,5 +1,5 @@
 @echo off
-echo Starting Mental Health Companion Frontend...
+echo Starting INNERGLOW Frontend...
 echo.
 cd /d "%~dp0"
 call .\venv\Scripts\activate

@@ -1,9 +1,9 @@
 @echo off
-title Mental Health Companion - Starting Services
+title INNERGLOW - Starting Services
 color 0A
 
 echo ========================================
-echo   AI-Powered Mental Health Companion
+echo   INNERGLOW - AI-Powered Emotional Wellness
 echo   Starting Complete Application
 echo ========================================
 echo.
@@ -31,14 +31,14 @@ if errorlevel 1 (
 
 echo.
 echo [3/4] Starting API Server...
-start "Mental Health Companion - API Server" cmd /k "cd /d %~dp0 && echo === API Server === && echo Starting on http://0.0.0.0:8000 && echo. && python -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000"
+start "INNERGLOW - API Server" cmd /k "cd /d %~dp0 && echo === API Server === && echo Starting on http://0.0.0.0:8000 && echo. && python -m uvicorn src.api.main:app --host 0.0.0.0 --port 8000"
 
 echo       Waiting for API to start...
 timeout /t 8 /nobreak >nul
 
 echo.
 echo [4/4] Starting Frontend...
-start "Mental Health Companion - Frontend" cmd /k "cd /d %~dp0 && echo === Frontend Server === && echo Starting on http://localhost:8501 && echo. && streamlit run src/frontend/app.py --server.port 8501"
+start "INNERGLOW - Frontend" cmd /k "cd /d %~dp0 && echo === Frontend Server === && echo Starting on http://localhost:8501 && echo. && streamlit run src/frontend/app.py --server.port 8501"
 
 echo       Waiting for Frontend to start...
 timeout /t 10 /nobreak >nul

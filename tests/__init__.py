@@ -1,2 +1,2 @@
-"""Test suite for Mental Health Companion."""
+"""Test suite for INNERGLOW."""
 

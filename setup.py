@@ -1,5 +1,5 @@
 """
-Setup script for Mental Health Companion package.
+Setup script for the INNERGLOW package.
 """
 
 from setuptools import setup, find_packages
@@ -14,7 +14,7 @@ setup(
     name="mental-health-companion",
     version="1.0.0",
     author="Research Team",
-    description="AI-Powered Personalized Mental Health Companion",
+    description="AI-powered emotional wellness platform",
     long_description=long_description,
     long_description_content_type="text/markdown",
     packages=find_packages(),

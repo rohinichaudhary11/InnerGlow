@@ -1,5 +1,5 @@
 """
-Fast, robust unit and integration tests for Mental Health Companion API endpoints.
+Fast, robust unit and integration tests for INNERGLOW API endpoints.
 """
 
 import unittest
