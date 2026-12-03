@@ -718,22 +718,59 @@ def main():
         [data-testid="stSidebar"] { background: #1D1B28; border-right: 1px solid #343143; }
         [data-testid="stHeader"] { background: transparent; }
         .block-container { max-width: 1220px; padding-top: 2rem; }
+        .stApp { background: #15141D; }
+        .stApp::before { content: ''; position: fixed; inset: 0; pointer-events: none; background: radial-gradient(circle at 12% 8%, rgba(183,161,234,.08), transparent 28%), radial-gradient(circle at 88% 82%, rgba(221,175,203,.06), transparent 26%); z-index: 0; }
+        [data-testid="stAppViewContainer"] > .main { position: relative; z-index: 1; }
         .main-header { display: none; }
         h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
         p, label, .stMarkdown { font-family: 'Inter', sans-serif; }
-        .hero-panel { background: radial-gradient(circle at 90% 10%, rgba(183,161,234,.24), transparent 42%), #252333; border: 1px solid #343143; border-radius: 18px; padding: 2.6rem; margin-bottom: 1rem; }
-        .hero-panel h1 { color: #F7F4FC; font-size: 3.2rem; margin: .3rem 0; }
+        .hero-panel { position: relative; overflow: hidden; background: linear-gradient(135deg, rgba(37,35,51,.98), rgba(29,27,40,.98)); border: 1px solid rgba(183,161,234,.25); border-radius: 24px; padding: 3.2rem; margin-bottom: 1.25rem; box-shadow: 0 24px 70px rgba(0,0,0,.22); animation: fadeUp .7s ease both; }
+        .hero-panel::before { content: ''; position: absolute; width: 280px; height: 280px; right: -80px; top: -110px; border-radius: 50%; background: radial-gradient(circle, rgba(183,161,234,.34), rgba(183,161,234,0) 68%); animation: drift 8s ease-in-out infinite; }
+        .hero-panel::after { content: '✦'; position: absolute; right: 14%; bottom: 18%; color: rgba(221,175,203,.6); font-size: 2rem; animation: float 4s ease-in-out infinite; }
+        .hero-panel h1 { position: relative; color: #F7F4FC; font-size: clamp(2.6rem, 6vw, 4.5rem); line-height: 1; margin: .45rem 0 1rem; }
         .eyebrow { color: #B7A1EA; font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
         .hero-tagline { color: #DDAFCB; font-size: 1.25rem; margin: 0 0 .8rem; }
         .hero-copy { color: #AAA5B8; max-width: 680px; font-size: 1.05rem; }
-        .feature-card { background: #252333; border: 1px solid #343143; border-radius: 14px; padding: 1rem 1.15rem; min-height: 120px; }
+        .feature-card { background: rgba(37,35,51,.88); border: 1px solid #343143; border-radius: 16px; padding: 1.25rem 1.35rem; min-height: 132px; box-shadow: 0 12px 30px rgba(0,0,0,.12); transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; animation: fadeUp .7s ease both; }
+        .feature-card:nth-child(2) { animation-delay: .12s; }
+        .feature-card:nth-child(3) { animation-delay: .24s; }
+        .feature-card:hover { transform: translateY(-5px); border-color: #B7A1EA; box-shadow: 0 18px 38px rgba(183,161,234,.15); }
         .feature-card h3 { color: #F7F4FC; margin-top: 0; }
         .feature-card p, .sidebar-brand p { color: #AAA5B8; font-size: .9rem; }
         .sidebar-brand h2 { color: #F7F4FC; margin: .25rem 0 0; }
+        [data-testid="stForm"] { border-color: #343143; background: rgba(37,35,51,.5); border-radius: 18px; }
+        [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea { border-radius: 12px; border-color: #403b52; background: #1D1B28; transition: border-color .2s ease, box-shadow .2s ease; }
+        [data-testid="stTextInput"] input:focus, [data-testid="stTextArea"] textarea:focus { border-color: #B7A1EA; box-shadow: 0 0 0 3px rgba(183,161,234,.16); }
+        .stButton > button { border-radius: 12px; border: 1px solid rgba(183,161,234,.35); background: linear-gradient(135deg, #B7A1EA, #9376C9); color: #1D1B28; font-weight: 700; transition: transform .2s ease, box-shadow .2s ease, filter .2s ease; }
+        .stButton > button:hover { transform: translateY(-2px); filter: brightness(1.08); box-shadow: 0 10px 24px rgba(183,161,234,.2); }
+        button[data-baseweb="tab"] { transition: color .2s ease, background .2s ease; border-radius: 10px 10px 0 0; }
+        button[data-baseweb="tab"]:hover { color: #DDAFCB; background: rgba(183,161,234,.08); }
+        [data-testid="stStatusWidget"] { animation: pulse 2.4s ease-in-out infinite; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes drift { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-18px, 14px) scale(1.08); } }
+        @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-10px) rotate(10deg); } }
+        @keyframes pulse { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
         </style>
         """,
         unsafe_allow_html=True,
     )
+    if st.session_state.get("theme") == "Light":
+        st.markdown(
+            """
+            <style>
+            :root { color-scheme: light; }
+            [data-testid="stAppViewContainer"], .stApp { background: #FAF8F5; }
+            [data-testid="stSidebar"] { background: #F1EDF6; border-color: #E8E1ED; }
+            .hero-panel { background: linear-gradient(135deg, #FFFFFF, #F1EDF6); border-color: #E8E1ED; box-shadow: 0 24px 70px rgba(72,55,100,.10); }
+            .hero-panel h1, .feature-card h3, .sidebar-brand h2 { color: #282433 !important; }
+            .hero-copy, .feature-card p, .sidebar-brand p { color: #777181 !important; }
+            .feature-card { background: rgba(255,255,255,.9); border-color: #E8E1ED; box-shadow: 0 12px 30px rgba(72,55,100,.07); }
+            [data-testid="stTextInput"] input, [data-testid="stTextArea"] textarea { background: #FFFFFF; border-color: #E8E1ED; }
+            </style>
+            """,
+            unsafe_allow_html=True,
+        )
     # Auth gate (login/signup before dashboard loads)
     if not render_auth_gate():
         return
