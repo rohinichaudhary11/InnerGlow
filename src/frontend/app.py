@@ -734,17 +734,6 @@ def main():
         """,
         unsafe_allow_html=True,
     )
-    st.markdown(
-        '<div class="eyebrow">INNERGLOW · EMOTIONAL WELLNESS</div><h1 style="color:#F7F4FC">Understand Within. Glow Beyond.</h1>',
-        unsafe_allow_html=True,
-    )
-
-    # Header
-    st.markdown(
-        '<h1 class="main-header">INNERGLOW · AI-Powered Emotional Wellness</h1>',
-        unsafe_allow_html=True,
-    )
-
     # Auth gate (login/signup before dashboard loads)
     if not render_auth_gate():
         return
