@@ -1,217 +1,71 @@
-# Deployment Guide
+# Deployment and operations guide
 
-This guide covers deployment options for the INNERGLOW system.
+For the current production setup, use [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md). This page covers local development and Docker operations.
 
-## Local Development
+## Local development
 
-### Prerequisites
-- Python 3.10+
-- Virtual environment
-- CUDA-capable GPU (optional, for training)
+### Backend
 
-### Setup
-
-1. **Install dependencies**
-```bash
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
-python -c "import nltk; nltk.download('punkt'); nltk.download('stopwords')"
+```powershell
+python -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+pip install -r requirements-api.txt
+Copy-Item .env.example .env
+python -m uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
-2. **Train the model** (if not already done)
-```bash
-# Windows
-scripts\run_training_pipeline.bat
+Check the API at [http://localhost:8000/healthcheck](http://localhost:8000/healthcheck) and open [http://localhost:8000/docs](http://localhost:8000/docs) for OpenAPI documentation.
 
-# Linux/Mac
-bash scripts/run_training_pipeline.sh
+### React frontend
+
+```powershell
+cd frontend
+npm install
+Copy-Item .env.example .env
+npm run dev
 ```
 
-3. **Start the API**
-```bash
-uvicorn src.api.main:app --host 0.0.0.0 --port 8000 --reload
+Set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env`.
+
+### Legacy Streamlit frontend
+
+```powershell
+python -m pip install -r requirements-frontend.txt
+python -m streamlit run src/frontend/app.py
 ```
 
-4. **Start the frontend** (in a new terminal)
-```bash
-streamlit run src/frontend/app.py
+Set `API_URL=http://localhost:8000` for the legacy interface.
+
+## Docker
+
+The root [`Dockerfile`](./Dockerfile) runs the FastAPI backend and exposes port `8000`. Build and run it with:
+
+```powershell
+docker build -t innerglow-api .
+docker run --env-file .env -p 8000:8000 innerglow-api
 ```
 
-## Docker Deployment
+For the local API plus legacy Streamlit interface, use [`docker-compose.yml`](./docker-compose.yml):
 
-### Build and Run
-
-1. **Build Docker image**
-```bash
-docker build -t innerglow .
+```powershell
+docker compose up --build
+docker compose logs -f
+docker compose down
 ```
 
-2. **Run with Docker Compose**
-```bash
-docker-compose up -d
+## Validation
+
+```powershell
+pytest -q
+cd frontend
+npm run build
 ```
 
-This will start both API (port 8000) and frontend (port 8501).
+## Production operations
 
-3. **Check logs**
-```bash
-docker-compose logs -f
-```
+- Frontend: [InnerGlow on Vercel](https://inner-glow-rho.vercel.app/)
+- Backend: [InnerGlow API on Render](https://innerglow-api.onrender.com)
+- Health: [API health check](https://innerglow-api.onrender.com/healthcheck)
+- Docs: [FastAPI Swagger UI](https://innerglow-api.onrender.com/docs)
 
-4. **Stop services**
-```bash
-docker-compose down
-```
-
-### Manual Docker Run
-
-```bash
-# API only
-docker run -p 8000:8000 -v $(pwd)/models:/app/models innerglow
-
-# Frontend only
-docker run -p 8501:8501 -e API_URL=http://host.docker.internal:8000 innerglow streamlit run src/frontend/app.py --server.port 8501
-```
-
-## Cloud Deployment
-
-### Google Cloud Run
-
-1. **Build and push to Container Registry**
-```bash
-gcloud builds submit --tag gcr.io/PROJECT_ID/innerglow
-```
-
-2. **Deploy to Cloud Run**
-```bash
-gcloud run deploy innerglow \
-  --image gcr.io/PROJECT_ID/innerglow \
-  --platform managed \
-  --region us-central1 \
-  --allow-unauthenticated \
-  --memory 2Gi \
-  --cpu 2
-```
-
-### AWS Elastic Beanstalk
-
-1. **Create application**
-```bash
-eb init -p docker innerglow
-```
-
-2. **Create environment**
-```bash
-eb create innerglow-env
-```
-
-3. **Deploy**
-```bash
-eb deploy
-```
-
-### Azure Container Instances
-
-1. **Create resource group**
-```bash
-az group create --name mental-health-rg --location eastus
-```
-
-2. **Deploy container**
-```bash
-az container create \
-  --resource-group mental-health-rg \
-  --name innerglow \
-  --image innerglow:latest \
-  --dns-name-label innerglow \
-  --ports 8000 8501
-```
-
-## Production Considerations
-
-### Environment Variables
-
-Create a `
-` file:
-```env
-API_URL=http://localhost:8000
-MODEL_PATH=models
-LOG_LEVEL=INFO
-ALLOWED_ORIGINS=https://yourdomain.com
-```
-
-### Security
-
-1. **HTTPS**: Use reverse proxy (nginx) with SSL certificates
-2. **Authentication**: Add API keys or OAuth for production
-3. **Rate Limiting**: Implement rate limiting on API endpoints
-4. **CORS**: Restrict CORS origins to your domain
-
-### Scaling
-
-1. **Horizontal Scaling**: Use Kubernetes or load balancer
-2. **Caching**: Implement Redis for frequently accessed predictions
-3. **Database**: Add database for session persistence (optional)
-4. **Monitoring**: Set up logging and monitoring (e.g., Prometheus, Grafana)
-
-### Performance Optimization
-
-1. **Model Optimization**: Use ONNX or TensorRT for faster inference
-2. **Batch Processing**: Process multiple requests in batches
-3. **GPU Acceleration**: Deploy on GPU instances for faster inference
-4. **CDN**: Use CDN for static frontend assets
-
-## Health Checks
-
-The API includes a health check endpoint:
-```bash
-curl http://localhost:8000/healthcheck
-```
-
-Expected response:
-```json
-{
-  "status": "healthy",
-  "model_loaded": true,
-  "timestamp": "2025-01-XX..."
-}
-```
-
-## Troubleshooting
-
-### Model Not Loading
-
-- Ensure model files exist in `models/` directory
-- Check model path in API configuration
-- Verify model files are not corrupted
-
-### API Connection Issues
-
-- Check if API is running on correct port
-- Verify firewall settings
-- Check CORS configuration
-
-### High Latency
-
-- Use GPU for inference
-- Reduce batch size
-- Optimize model (quantization, pruning)
-- Use model caching
-
-## Monitoring
-
-### Logs
-
-Logs are written to `logs/` directory. Monitor for:
-- API errors
-- High latency warnings
-- Model loading issues
-
-### Metrics to Monitor
-
-- Request latency (target: <200ms)
-- Error rate (target: <1%)
-- Model confidence scores
-- API uptime
-- Resource usage (CPU, memory, GPU)
-
+Keep production secrets in Render/Vercel environment settings. Do not commit `.env`, database credentials, JWT secrets, or user data.

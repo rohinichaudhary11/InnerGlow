@@ -1,202 +1,145 @@
-<div align="center">
+# InnerGlow
 
-# INNERGLOW
-### Understand Within. Glow Beyond.
+> Understand Within. Glow Beyond.
 
-INNERGLOW is an AI-powered emotional wellness platform for reflection, mood
-tracking, private journaling, and gentle everyday wellbeing practices.
+InnerGlow is a full-stack emotional-wellness application for emotion-aware conversations, private journaling, mood tracking, personalized self-care guidance, and crisis-signal support. It supports reflection and everyday wellbeing; it is not a replacement for professional medical care or emergency services.
 
-[![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/) [![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)](https://streamlit.io/) [![MongoDB Atlas](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)](https://www.mongodb.com/)
-[![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/) [![Transformers](https://img.shields.io/badge/Transformers-FFD21E?style=flat-square&logo=huggingface&logoColor=111111)](https://huggingface.co/docs/transformers/index) [![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
+## Live links
 
-An AI-powered full-stack wellbeing platform that combines emotion-aware conversations, private journaling, mood analytics, crisis-signal guidance, and practical self-care exercises in one supportive space. It is designed to help users reflect on patterns and access gentle, personalized guidance while clearly directing urgent concerns toward professional or emergency support.
+- **Web app:** [inner-glow-rho.vercel.app](https://inner-glow-rho.vercel.app/)
+- **Backend health:** [innerglow-api.onrender.com/healthcheck](https://innerglow-api.onrender.com/healthcheck)
+- **Interactive API docs:** [innerglow-api.onrender.com/docs](https://innerglow-api.onrender.com/docs)
+- **GitHub repository:** [rohinichaudhary11/InnerGlow](https://github.com/rohinichaudhary11/InnerGlow)
 
-🌐 **Live application:** Deploy the React frontend to Vercel and the FastAPI backend to Render using [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md).
+## Features
 
-**[Key Features](#-key-features) · [Architecture](#️-architecture--workflow) · [Tech Stack](#️-tech-stack) · [Running Locally](#-running-locally) · [Repository Structure](#-repository-structure)**
+- JWT-based signup, login, and protected sessions
+- Emotion-aware chat with model-backed inference and safe fallback responses
+- Crisis-signal detection with supportive guidance and emergency-resource direction
+- Mood logging and analytics
+- Private journal entries with emotion analysis
+- Personalized recommendations
+- Responsive React interface with animations, theme support, and accessible UI states
+- FastAPI OpenAPI documentation for backend integration
 
-> **⚠️ Disclaimer:** This AI companion provides informational wellbeing support and CBT-inspired coping ideas. It is **not** a replacement for professional medical advice, diagnosis, therapy, or emergency care.
+## Production architecture
 
-* * *
+```text
+React + Vite + TypeScript (Vercel)
+                 |
+                 | HTTPS REST API
+                 v
+FastAPI + Uvicorn + ML services (Render)
+                 |
+                 v
+MongoDB Atlas (users, chats, journals, moods)
+```
 
-</div>
+The production frontend is the React application in [`frontend/`](./frontend/). The Streamlit application in [`src/frontend/app.py`](./src/frontend/app.py) is retained as a legacy/local interface and is not required for the deployed React experience.
 
-## 📌 Overview
+## Technology stack
 
-This project combines a Streamlit frontend, a FastAPI backend, MongoDB Atlas storage, and machine-learning services to create a secure space for reflection and wellbeing support. It is designed to complement professional care, never replace it.
+| Layer | Stack |
+| --- | --- |
+| Frontend | React 18, TypeScript, Vite 6, Tailwind CSS 3, Framer Motion, React Router, React Hook Form, Zod, Axios, Recharts, Lucide React, React Hot Toast |
+| Backend | Python 3.11, FastAPI, Uvicorn, Pydantic 2, SlowAPI |
+| Authentication | JWT via python-jose, Passlib/bcrypt |
+| Data | MongoDB Atlas, PyMongo, Motor async driver |
+| ML/NLP | PyTorch CPU, Hugging Face Transformers, tokenizers, scikit-learn, NumPy |
+| Legacy/local UI | Streamlit, Plotly, Pandas |
+| Delivery | Docker, Render, Vercel, GitHub |
+| Testing | pytest, TypeScript compiler, Vite production build |
 
-## ✨ Key Features
+## Run locally
 
-- **Secure Authentication:** JWT-based email/password signup and login system to keep user data private.
-- **Emotion-Aware Chat Therapist:** An AI chat interface that detects user emotions (via a DistilBERT text-classification model fallback to heuristics) and provides empathetic responses, CBT techniques, and confidence scores.
-- **Medical Assistance Panel:** Automatically detects high-risk keywords (e.g., anxiety attacks, depression) and provides a dedicated panel with coping mechanisms, nearby support types, and emergency contact numbers.
-- **Mood Tracking & Analytics:** Quick mood check-ins (1-5 scale with emojis) and a visual analytics dashboard mapping emotion distribution and timeline.
-- **Guided Wellness:** Includes interactive visual breathing exercises (Box Breathing, 4-7-8 Relaxation) to help users manage stress in real-time.
-- **Private Journaling:** A safe space to write journal entries, which are analyzed for emotional trends and stored securely in MongoDB.
+### Backend
 
----
+Requirements: Python 3.11+, Git, and a MongoDB connection for authenticated features.
 
-## 🏗️ Architecture & Workflow
+```powershell
+git clone https://github.com/rohinichaudhary11/InnerGlow.git
+cd InnerGlow
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements-api.txt
+Copy-Item .env.example .env
+python -m uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
+```
 
-The project is structured into a modern, decoupled architecture:
+The API is available at [http://localhost:8000](http://localhost:8000), with docs at [http://localhost:8000/docs](http://localhost:8000/docs).
 
-### React frontend migration
+### React frontend
 
-INNERGLOW now includes a separate React + Vite frontend in [`frontend/`](./frontend/). The existing Streamlit application remains available at [`src/frontend/app.py`](./src/frontend/app.py) as a legacy frontend while the migration is verified.
-
-The React shell includes the animated INNERGLOW landing experience, dark/light theme persistence, responsive feature sections, authentication wired to FastAPI, and an authenticated companion/mood workspace wired to the existing API endpoints.
-
-Run it locally:
-
-```bash
+```powershell
 cd frontend
 npm install
-copy .env.example .env
+Copy-Item .env.example .env
 npm run dev
 ```
 
-Set `VITE_API_BASE_URL` in `frontend/.env` to the FastAPI URL. Build for deployment with `npm run build`; output is written to `frontend/dist/`.
+Set `VITE_API_BASE_URL=http://localhost:8000` in `frontend/.env` for local API calls. The production fallback points to the deployed Render API, but setting the Vercel environment variable explicitly is recommended.
 
-### Production deployment
+### Legacy Streamlit interface
 
-The recommended deployment is split across two services:
-
-| Part | Platform | Configuration |
-| --- | --- | --- |
-| React frontend | Vercel | Root directory `frontend`, build `npm run build`, output `dist` |
-| FastAPI backend | Render | `pip install -r requirements.txt`, then `python -m uvicorn src.api.main:app --host 0.0.0.0 --port $PORT` |
-| MongoDB | MongoDB Atlas | Set the production connection URI on Render |
-
-For Vercel, set `VITE_API_BASE_URL` to the deployed Render API URL. On Render, set `CORS_ORIGINS` to the Vercel deployment URL along with the MongoDB and JWT variables. See [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md) for the complete checklist.
-
-### 1. Frontend (Streamlit UI)
-Located in `src/frontend/app.py`. It handles all user interactions, session management, and visual data plotting (using Plotly). It communicates exclusively with the FastAPI backend via RESTful HTTP calls.
-
-### 2. Backend (FastAPI)
-A highly modular, router-based API located in `src/api/`. 
-- **Routers (`src/api/routers/`):** Separated endpoints for `auth`, `chat`, `journal`, `mood`, `medical`, and `analytics`.
-- **Services (`src/api/services/`):** Business logic layer handling NLP classification, crisis detection, and medical knowledge bases.
-- **Database (`src/db/mongo.py`):** Motor (async MongoDB driver) handles asynchronous connections to MongoDB Atlas.
-
-### 3. Database (MongoDB Atlas)
-Stores document data in 4 main collections within the `innerglow` database:
-- `users`: Credentials and profiles.
-- `chat_history`: Therapist conversation logs with detected emotions.
-- `journal_entries`: User journal texts and analysis.
-- `mood_logs`: Daily quick-check-in data.
-
----
-
-## 🛠️ Tech Stack
-
-| Domain | Technologies Used |
-| --- | --- |
-| Backend API | Python 3.11, FastAPI, Uvicorn, Pydantic, Motor, Passlib, python-jose |
-| Frontend UI | React, Vite, TypeScript, Tailwind CSS, Framer Motion, Axios, Recharts |
-| Legacy UI | Streamlit, Requests, Plotly, Pandas |
-| Machine learning and NLP | HuggingFace Transformers, PyTorch, scikit-learn |
-| Database | MongoDB Atlas, PyMongo, Motor |
-| Infrastructure | Docker, Render, Streamlit Community Cloud |
-
----
-
-## 🚀 Running Locally
-
-Want to run the project on your own machine? Follow these steps:
-
-### 1. Clone and setup environment
-```bash
-git clone https://github.com/rohinichaudhary11/InnerGlow.git
-cd InnerGlow
-python -m venv venv
-
-# Windows
-.\venv\Scripts\activate
-# Mac/Linux
-source venv/bin/activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### 2. Configure Environment Variables
-Create a `.env` file in the root directory based on `.env.example`:
-
-```env
-# MongoDB Atlas connection string
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/innerglow?retryWrites=true&w=majority&appName=Cluster0
-MONGODB_DB_NAME=innerglow
-
-# Authentication
-JWT_SECRET_KEY=your-secure-random-secret-key
-JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
-
-# Frontend Configuration
-API_URL=http://127.0.0.1:8000
-```
-
-### 3. Start the Backend API
-Run the FastAPI server:
-```bash
-python -m uvicorn src.api.main:app --host 127.0.0.1 --port 8000
-```
-
-### 4. Start the Frontend UI
-Open a **new terminal window**, activate the virtual environment, and run:
-```bash
+```powershell
+python -m pip install -r requirements-frontend.txt
 python -m streamlit run src/frontend/app.py
 ```
-The app will open automatically in your browser at `http://localhost:8501`.
 
----
+## Environment variables
 
-## 📁 Repository Structure
+Never commit real credentials. Configure these in Render for the backend and Vercel for the frontend.
+
+### Render
 
 ```text
-├── src/
-│   ├── api/
-│   │   ├── routers/       # Modular API endpoints (auth, chat, mood, etc.)
-│   │   ├── services/      # Business logic (crisis detection, NLP, medical)
-│   │   ├── deps.py        # Dependency injection (DB, Auth)
-│   │   ├── main.py        # FastAPI application factory and lifespan
-│   │   ├── schemas.py     # Pydantic models for request/response validation
-│   │   └── state.py       # Global app state management
-│   ├── db/
-│   │   └── mongo.py       # Async MongoDB connection management
-│   ├── frontend/
-│   │   └── app.py         # Streamlit User Interface
-│   ├── training/          # Model training scripts
-│   └── data/              # Data preprocessing scripts
-├── tests/                 
-│   └── test_api_endpoints.py # Integration test suite for API
-├── .env.example           # Environment variables template
-├── Dockerfile             # Container definition
-├── requirements.txt       # Combined dependencies
-├── requirements-api.txt   # Backend specific dependencies
-└── requirements-frontend.txt # Frontend specific dependencies
+MONGODB_URI=<MongoDB Atlas connection string>
+MONGODB_DB_NAME=innerglow
+JWT_SECRET_KEY=<long random secret>
+JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
+CORS_ORIGINS=https://inner-glow-rho.vercel.app
+PYTHON_VERSION=3.11.11
 ```
 
----
+### Vercel
 
-## 📚 Documentation
+```text
+VITE_API_BASE_URL=https://innerglow-api.onrender.com
+```
 
-- [Deployment guide](DEPLOYMENT.md)
-- [How to run the project](HOW_TO_RUN.md)
-- [Quick start guide](QUICKSTART.md)
-- [Project structure](PROJECT_STRUCTURE.md)
-- [MongoDB schema](docs_mongodb_schema.md)
-- [Render deployment](RENDER_DEPLOYMENT.md)
+See [`.env.example`](./.env.example) for the local template.
 
----
+## Testing and validation
 
-## 🤝 Contributing
+```powershell
+# Backend tests
+pytest -q
 
-Contributions and suggestions are welcome. Fork the repository, create a feature branch, make your changes, and open a pull request with a clear description of what was improved. Please avoid committing secrets, database credentials, or private user data.
+# Frontend type-check and production build
+cd frontend
+npm run build
+```
 
-Before submitting a change, run the relevant API tests and verify that the application still respects the mental-health disclaimer and privacy expectations.
+Before release, verify the health endpoint reports `database_connected: true`, the Vercel site loads without localhost/CORS errors, and signup, login, chat, mood logging, journal saving, and logout work.
 
----
+## Repository guide
 
-## 📄 License
+- [`frontend/`](./frontend/) — production React/Vite UI
+- [`src/api/`](./src/api/) — FastAPI application, routers, schemas, and dependencies
+- [`src/api/services/`](./src/api/services/) — chat, crisis, medical, and recommendation logic
+- [`src/db/`](./src/db/) — MongoDB connection management
+- [`src/inference/`](./src/inference/) — model loading and inference
+- [`tests/`](./tests/) — pytest coverage for API and recommendation behavior
+- [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md) — current Vercel + Render deployment checklist
+- [`DEPLOYMENT.md`](./DEPLOYMENT.md) — local, Docker, and production operations reference
+- [`docs_mongodb_schema.md`](./docs_mongodb_schema.md) — MongoDB collection notes
 
-This project is licensed under the [MIT License](LICENSE).
+## Safety and privacy
+
+InnerGlow provides informational wellbeing support and CBT-inspired coping suggestions. It does not diagnose conditions, provide medical treatment, or replace a qualified professional. If someone may be in immediate danger, contact local emergency services or a qualified crisis service.
+
+Do not commit `.env` files, MongoDB URIs, JWT secrets, passwords, or private journal/chat data. Use least-privilege database users and rotate credentials if they are exposed.
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE).

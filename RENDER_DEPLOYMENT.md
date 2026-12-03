@@ -1,10 +1,21 @@
-# InnerGlow Deployment
+# InnerGlow production deployment
 
-The recommended production setup uses Vercel for the React UI and Render for the Python API. Vercel is a good fit for the static Vite build, while the existing FastAPI service keeps the DistilBERT model and long-running Python dependencies on Render.
+This repository uses a split deployment:
 
-## Vercel React frontend
+- React/Vite frontend on [Vercel](https://vercel.com/)
+- FastAPI backend on [Render](https://render.com/)
+- MongoDB database on [MongoDB Atlas](https://www.mongodb.com/atlas)
 
-Create a Vercel project from the GitHub repository and use these settings:
+## Current deployment
+
+- Frontend: [https://inner-glow-rho.vercel.app/](https://inner-glow-rho.vercel.app/)
+- Backend: [https://innerglow-api.onrender.com](https://innerglow-api.onrender.com)
+- Health check: [https://innerglow-api.onrender.com/healthcheck](https://innerglow-api.onrender.com/healthcheck)
+- API docs: [https://innerglow-api.onrender.com/docs](https://innerglow-api.onrender.com/docs)
+
+## Vercel frontend
+
+Create a Vercel project from the GitHub repository with:
 
 | Setting | Value |
 | --- | --- |
@@ -13,61 +24,59 @@ Create a Vercel project from the GitHub repository and use these settings:
 | Build command | `npm run build` |
 | Output directory | `dist` |
 
-Add this environment variable in Vercel:
+Set this environment variable for Production, Preview, and Development as needed:
 
 ```text
-VITE_API_BASE_URL=https://<your-backend-service>.onrender.com
+VITE_API_BASE_URL=https://innerglow-api.onrender.com
 ```
 
-The repository includes [`frontend/vercel.json`](./frontend/vercel.json), so the build and output settings are also captured in source control. After deployment, copy the Vercel URL into the Render API service's `CORS_ORIGINS` variable.
+The source-controlled configuration is in [`frontend/vercel.json`](./frontend/vercel.json). Every push to `main` triggers a new Vercel deployment when the project is connected to GitHub.
 
-## Render FastAPI backend
+## Render backend
 
-Create a Render **Web Service** from the same repository:
+Create a Render Web Service from the repository. The repository Dockerfile is supported; the equivalent commands are:
 
-| Service | Purpose | Build command | Start command |
-| --- | --- | --- | --- |
-| FastAPI backend | API, authentication, MongoDB access | `pip install -r requirements.txt` | `python -m uvicorn src.api.main:app --host 0.0.0.0 --port $PORT` |
+| Setting | Value |
+| --- | --- |
+| Service type | Web Service |
+| Root directory | repository root |
+| Build command | `pip install -r requirements.txt` |
+| Start command | `python -m uvicorn src.api.main:app --host 0.0.0.0 --port $PORT` |
+| Health check path | `/healthcheck` |
+| Python | `3.11.11` |
 
-## Backend variables
-
-Configure these in the FastAPI service's **Environment** page:
+Required Render environment variables:
 
 ```text
-MONGODB_URI=<your MongoDB Atlas URI>
+MONGODB_URI=<MongoDB Atlas connection string>
 MONGODB_DB_NAME=innerglow
-JWT_SECRET_KEY=<generated secret>
+JWT_SECRET_KEY=<long random secret generated in Render>
 JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
-PYTHON_VERSION=3.11.11
-CORS_ORIGINS=https://<your-project>.vercel.app
-```
-
-## Legacy Streamlit deployment
-
-The Streamlit UI remains available for compatibility. If you choose to keep it on Render instead of using Vercel, create a second Python web service:
-
-| Service | Purpose | Build command | Start command |
-| --- | --- | --- | --- |
-| Streamlit frontend | Legacy user interface | `pip install -r requirements.txt` | `streamlit run src/frontend/app.py --server.address 0.0.0.0 --server.port $PORT` |
-
-Configure this in the Streamlit service's **Environment** page:
-
-```text
-API_URL=https://<your-backend-service>.onrender.com
+CORS_ORIGINS=https://inner-glow-rho.vercel.app
 PYTHON_VERSION=3.11.11
 ```
 
-## Verification
+Keep `MONGODB_URI` and `JWT_SECRET_KEY` in Render's encrypted environment settings only. Never commit them to GitHub or place them in Vercel.
 
-1. Open `https://<your-backend-service>.onrender.com/healthcheck`.
-2. Open `https://<your-backend-service>.onrender.com/docs`.
-3. Open the Vercel URL and confirm the INNERGLOW landing page loads.
-4. Create a test account, then test login, chat, mood logging, and journal saving.
-5. If using the legacy UI, open the Streamlit service URL and check that its sidebar says **API Connected**.
+## MongoDB Atlas
 
-## Security checklist
+1. Use a dedicated database user with the minimum required permissions.
+2. Add the Render service's network access as required by your Atlas security policy.
+3. Use the database name `innerglow` in the connection string or `MONGODB_DB_NAME`.
+4. URL-encode special characters in the database-user password.
+5. Rotate the database password if the connection string is exposed.
 
-- Do not commit `.env`, MongoDB URIs, JWT secrets, or passwords.
-- Use distinct MongoDB users and databases for development and production.
-- Restrict MongoDB network access and rotate credentials if a secret is exposed.
-- Before public release, restrict API CORS to the frontend's production URL.
+## Verification checklist
+
+1. Open the [health endpoint](https://innerglow-api.onrender.com/healthcheck) and confirm `status: healthy` and `database_connected: true`.
+2. Open the [API docs](https://innerglow-api.onrender.com/docs).
+3. Open the [Vercel application](https://inner-glow-rho.vercel.app/).
+4. Confirm browser requests target `innerglow-api.onrender.com`, not `localhost:8000`.
+5. Test signup, login, chat, mood logging, journal saving, and logout.
+
+## Troubleshooting
+
+- `database_connected: false` with authentication errors: verify the Atlas username, password, URL encoding, and database-user permissions.
+- CORS errors: set `CORS_ORIGINS` to the exact Vercel origin and redeploy Render.
+- Frontend still calls localhost: set `VITE_API_BASE_URL` in Vercel and redeploy; then hard-refresh the browser.
+- Render health check fails: inspect the service logs for dependency, model-loading, or port errors. The service must bind to `0.0.0.0` and `$PORT`.
