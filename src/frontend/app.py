@@ -1,6 +1,7 @@
-"""
-Streamlit frontend for Mental Health Companion.
-Provides interactive chat interface with emotion visualization.
+"""INNERGLOW Streamlit workspace.
+
+The frontend keeps the existing API integrations while presenting them as a
+calm, privacy-conscious emotional wellness companion.
 """
 
 import streamlit as st
@@ -14,7 +15,7 @@ import time
 
 # Page configuration
 st.set_page_config(
-    page_title="Mental Health Companion",
+    page_title="INNERGLOW | Understand Within. Glow Beyond.",
     page_icon="💚",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -50,6 +51,46 @@ if "jwt_token" not in st.session_state:
     st.session_state.jwt_token = None
 if "current_user" not in st.session_state:
     st.session_state.current_user = None
+if "theme" not in st.session_state:
+    st.session_state.theme = "Dark"
+
+
+BRAND = {
+    "name": "INNERGLOW",
+    "tagline": "Understand Within. Glow Beyond.",
+    "description": (
+        "Your personal AI-powered emotional wellness companion for reflection, "
+        "gentle habits, and understanding your emotional patterns."
+    ),
+}
+
+
+def render_brand_intro() -> None:
+    """Render the public-facing product introduction above authentication."""
+    st.markdown(
+        f"""
+        <section class="hero-panel">
+          <div class="eyebrow">AI-POWERED EMOTIONAL WELLNESS</div>
+          <h1>{BRAND['name']}</h1>
+          <p class="hero-tagline">{BRAND['tagline']}</p>
+          <p class="hero-copy">{BRAND['description']}</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
+    )
+    feature_cols = st.columns(3)
+    highlights = [
+        ("Reflect", "Private journaling and thoughtful prompts help you make space for what you feel."),
+        ("Notice", "Track moods and patterns from your own records without clinical labels or assumptions."),
+        ("Grow", "Build small, sustainable wellness habits with guided breathing and practical suggestions."),
+    ]
+    for column, (title, copy) in zip(feature_cols, highlights):
+        with column:
+            st.markdown(
+                f"<div class='feature-card'><h3>{title}</h3><p>{copy}</p></div>",
+                unsafe_allow_html=True,
+            )
+    st.caption("INNERGLOW offers general wellness support and is not a replacement for professional care or emergency help.")
 
 
 def check_api_health() -> bool:
@@ -163,10 +204,11 @@ def render_auth_gate() -> bool:
     if st.session_state.get("jwt_token") and st.session_state.get("current_user"):
         return True
 
+    render_brand_intro()
     st.markdown(
         """
         <div class="soft-card">
-          <h2 style="margin:0; color:#4f46e5;">Welcome</h2>
+          <h2 style="margin:0;">Welcome to INNERGLOW</h2>
           <p style="margin:0.25rem 0 0; color:#475569;">
             Please sign up or log in to continue to your dashboard.
           </p>
@@ -298,6 +340,39 @@ def get_emotion_color(emotion: str) -> str:
         'stress': '#fb923c',
     }
     return colors.get(emotion.lower(), '#808080')
+
+
+def display_innerglow_sidebar():
+    """Display the INNERGLOW navigation and session controls."""
+    st.sidebar.markdown(
+        "<div class='sidebar-brand'><div class='eyebrow'>EMOTIONAL WELLNESS</div>"
+        "<h2>INNERGLOW</h2><p>Understand Within. Glow Beyond.</p></div>",
+        unsafe_allow_html=True,
+    )
+    st.sidebar.selectbox("Appearance", ["Dark", "Light"], key="theme")
+    st.sidebar.markdown("---")
+    if check_api_health():
+        st.sidebar.success("API connected")
+    else:
+        st.sidebar.warning("API unavailable")
+        st.sidebar.caption("Start the FastAPI backend to use live features.")
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("Your space")
+    session_duration = datetime.now() - st.session_state.session_start
+    st.sidebar.caption(f"Session · {str(session_duration).split('.')[0]}")
+    st.sidebar.caption(f"Conversation messages · {len(st.session_state.messages)}")
+    if st.sidebar.button("Clear conversation", type="secondary"):
+        st.session_state.messages = []
+        st.session_state.emotion_history = []
+        st.session_state.session_start = datetime.now()
+        st.rerun()
+    st.sidebar.markdown("---")
+    st.sidebar.subheader("About INNERGLOW")
+    st.sidebar.info(
+        "A calm space to reflect, notice patterns, and practise gentle wellness habits. "
+        "AI emotion predictions are suggestions, not facts or diagnoses."
+    )
+    st.sidebar.caption("Not a replacement for professional care or emergency help.")
 
 
 def display_sidebar():
@@ -623,6 +698,47 @@ def main():
         unsafe_allow_html=True,
     )
 
+    # INNERGLOW visual system. The legacy header remains for compatibility but
+    # is hidden by the product styles below.
+    if st.session_state.get("theme") == "Light":
+        st.markdown(
+            "<style>[data-testid='stAppViewContainer']{background:#FAF8F5;}"
+            "[data-testid='stSidebar']{background:#F1EDF6;border-color:#E8E1ED;}"
+            ".hero-panel,.feature-card,.soft-card{background:#FFFFFF;border-color:#E8E1ED;}"
+            ".hero-panel h1,.feature-card h3{color:#282433!important;}"
+            ".hero-copy,.feature-card p,.sidebar-brand p{color:#777181!important;}"
+            ".sidebar-brand h2{color:#282433!important;}</style>",
+            unsafe_allow_html=True,
+        )
+    st.markdown(
+        """
+        <style>
+        :root { color-scheme: dark; }
+        [data-testid="stAppViewContainer"] { background: #15141D; }
+        [data-testid="stSidebar"] { background: #1D1B28; border-right: 1px solid #343143; }
+        [data-testid="stHeader"] { background: transparent; }
+        .block-container { max-width: 1220px; padding-top: 2rem; }
+        .main-header { display: none; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; letter-spacing: -0.02em; }
+        p, label, .stMarkdown { font-family: 'Inter', sans-serif; }
+        .hero-panel { background: radial-gradient(circle at 90% 10%, rgba(183,161,234,.24), transparent 42%), #252333; border: 1px solid #343143; border-radius: 18px; padding: 2.6rem; margin-bottom: 1rem; }
+        .hero-panel h1 { color: #F7F4FC; font-size: 3.2rem; margin: .3rem 0; }
+        .eyebrow { color: #B7A1EA; font-size: .72rem; font-weight: 700; letter-spacing: .16em; }
+        .hero-tagline { color: #DDAFCB; font-size: 1.25rem; margin: 0 0 .8rem; }
+        .hero-copy { color: #AAA5B8; max-width: 680px; font-size: 1.05rem; }
+        .feature-card { background: #252333; border: 1px solid #343143; border-radius: 14px; padding: 1rem 1.15rem; min-height: 120px; }
+        .feature-card h3 { color: #F7F4FC; margin-top: 0; }
+        .feature-card p, .sidebar-brand p { color: #AAA5B8; font-size: .9rem; }
+        .sidebar-brand h2 { color: #F7F4FC; margin: .25rem 0 0; }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        '<div class="eyebrow">INNERGLOW · EMOTIONAL WELLNESS</div><h1 style="color:#F7F4FC">Understand Within. Glow Beyond.</h1>',
+        unsafe_allow_html=True,
+    )
+
     # Header
     st.markdown(
         '<h1 class="main-header">💚 AI-Powered Mental Health Companion</h1>',
@@ -634,7 +750,7 @@ def main():
         return
 
     # Sidebar
-    display_sidebar()
+    display_innerglow_sidebar()
     user = st.session_state.get("current_user")
     if user:
         st.sidebar.markdown("---")

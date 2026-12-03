@@ -1,6 +1,4 @@
-"""
-FastAPI application entry point for AI Mental Health Companion.
-"""
+"""FastAPI application entry point for INNERGLOW."""
 
 import logging
 import os
@@ -98,8 +96,8 @@ async def lifespan(app: FastAPI):
 
 # FastAPI App
 app = FastAPI(
-    title="Mental Health Companion API",
-    description="AI-Powered Emotion Classification, Therapeutic Chat, and Wellness Recommendations",
+    title="INNERGLOW API",
+    description="AI-powered emotional wellness, reflection, and mood insights.",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -139,7 +137,8 @@ app.include_router(analytics_router)
 async def root():
     """Root metadata endpoint."""
     return {
-        "message": "Mental Health Companion API",
+        "message": "INNERGLOW API",
+        "tagline": "Understand Within. Glow Beyond.",
         "version": "1.0.0",
         "endpoints": {
             "predict": "/predict",

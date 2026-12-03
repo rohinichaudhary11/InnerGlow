@@ -74,3 +74,4 @@ Thumbs.db
 .coverage
 htmlcov/
 
+.venv-1/
