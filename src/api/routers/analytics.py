@@ -20,7 +20,7 @@ from src.api.schemas import (
 from src.api.routers.mood import MOOD_LOGS
 from src.api.routers.journal import JOURNAL_ENTRIES
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api", tags=["Analytics"])
 

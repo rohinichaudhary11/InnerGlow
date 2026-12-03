@@ -12,7 +12,7 @@ import requests
 
 from src.api.schemas import MedicalLocation
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 OVERPASS_URL = "https://overpass-api.de/api/interpreter"
 

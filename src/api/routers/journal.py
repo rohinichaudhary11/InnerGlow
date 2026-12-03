@@ -11,7 +11,7 @@ from src.db import get_db
 import src.api.state as state
 from src.api.schemas import JournalEntry, JournalInsight
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api", tags=["Journal"])
 

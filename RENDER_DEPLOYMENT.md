@@ -35,7 +35,7 @@ Configure these in the FastAPI service's **Environment** page:
 
 ```text
 MONGODB_URI=<your MongoDB Atlas URI>
-MONGODB_DB_NAME=mental_health_companion
+MONGODB_DB_NAME=innerglow
 JWT_SECRET_KEY=<generated secret>
 JWT_ACCESS_TOKEN_EXPIRE_MINUTES=60
 PYTHON_VERSION=3.11.11

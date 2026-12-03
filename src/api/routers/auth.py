@@ -17,7 +17,7 @@ from src.api.deps import (
     hash_password,
 )
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api/auth", tags=["Authentication"])
 

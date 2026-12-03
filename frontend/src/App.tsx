@@ -5,7 +5,7 @@ import toast from "react-hot-toast";
 import { authApi, ChatResponse, User, wellnessApi } from "./services/api";
 
 const features = [
-  { icon: Brain, title: "AI Emotional Companion", copy: "A thoughtful space to express what is on your mind, with careful emotion estimates—not diagnoses." },
+  { icon: Brain, title: "InnerGlow Companion", copy: "A thoughtful space to express what is on your mind, with careful emotion estimates—not diagnoses." },
   { icon: Sparkles, title: "Smart Mood Tracking", copy: "Turn small check-ins into a clearer picture of your patterns over time." },
   { icon: Heart, title: "Personal Reflection Journal", copy: "Write privately, revisit your thoughts, and make room for meaningful reflection." },
   { icon: Wind, title: "Guided Wellness Studio", copy: "Use calming breathing and grounding exercises whenever you need a reset." },

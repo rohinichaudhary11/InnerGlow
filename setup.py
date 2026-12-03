@@ -11,7 +11,7 @@ with open("requirements.txt", "r", encoding="utf-8") as fh:
     requirements = [line.strip() for line in fh if line.strip() and not line.startswith("#")]
 
 setup(
-    name="mental-health-companion",
+    name="innerglow",
     version="1.0.0",
     author="Research Team",
     description="AI-powered emotional wellness platform",
@@ -29,8 +29,8 @@ setup(
     install_requires=requirements,
     entry_points={
         "console_scripts": [
-            "mhc-train=src.training.train:main",
-            "mhc-preprocess=src.data.preprocess:main",
+            "innerglow-train=src.training.train:main",
+            "innerglow-preprocess=src.data.preprocess:main",
         ],
     },
 )

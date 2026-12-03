@@ -26,7 +26,7 @@ import os
 
 API_URL = st.sidebar.text_input(
     "API URL",
-    value=os.getenv("API_URL", "https://ai-mental-health-companion-main.onrender.com"),
+    value=os.getenv("API_URL", "http://localhost:8000"),
     help="URL of the FastAPI backend",
 )
 

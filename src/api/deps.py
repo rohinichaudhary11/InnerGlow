@@ -15,7 +15,7 @@ from fastapi.security import OAuth2PasswordBearer
 from src.db import get_db
 from src.api.schemas import UserInDB, UserPublic
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 SECRET_KEY = os.getenv("JWT_SECRET_KEY", "CHANGE_ME_TO_A_SECURE_RANDOM_VALUE")
 ALGORITHM = "HS256"

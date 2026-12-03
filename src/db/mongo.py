@@ -9,10 +9,10 @@ from motor.motor_asyncio import AsyncIOMotorClient, AsyncIOMotorDatabase
 # Load .env for local development (no-op if file does not exist)
 load_dotenv()
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 MONGODB_URI = os.getenv("MONGODB_URI", "mongodb://localhost:27017").strip().strip('"').strip("'")
-MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "mental_health_companion").strip().strip('"').strip("'")
+MONGODB_DB_NAME = os.getenv("MONGODB_DB_NAME", "innerglow").strip().strip('"').strip("'")
 
 _client: Optional[AsyncIOMotorClient] = None
 

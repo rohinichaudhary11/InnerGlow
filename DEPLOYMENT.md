@@ -43,7 +43,7 @@ streamlit run src/frontend/app.py
 
 1. **Build Docker image**
 ```bash
-docker build -t mental-health-companion .
+docker build -t innerglow .
 ```
 
 2. **Run with Docker Compose**
@@ -67,10 +67,10 @@ docker-compose down
 
 ```bash
 # API only
-docker run -p 8000:8000 -v $(pwd)/models:/app/models mental-health-companion
+docker run -p 8000:8000 -v $(pwd)/models:/app/models innerglow
 
 # Frontend only
-docker run -p 8501:8501 -e API_URL=http://host.docker.internal:8000 mental-health-companion streamlit run src/frontend/app.py --server.port 8501
+docker run -p 8501:8501 -e API_URL=http://host.docker.internal:8000 innerglow streamlit run src/frontend/app.py --server.port 8501
 ```
 
 ## Cloud Deployment
@@ -79,13 +79,13 @@ docker run -p 8501:8501 -e API_URL=http://host.docker.internal:8000 mental-healt
 
 1. **Build and push to Container Registry**
 ```bash
-gcloud builds submit --tag gcr.io/PROJECT_ID/mental-health-companion
+gcloud builds submit --tag gcr.io/PROJECT_ID/innerglow
 ```
 
 2. **Deploy to Cloud Run**
 ```bash
-gcloud run deploy mental-health-companion \
-  --image gcr.io/PROJECT_ID/mental-health-companion \
+gcloud run deploy innerglow \
+  --image gcr.io/PROJECT_ID/innerglow \
   --platform managed \
   --region us-central1 \
   --allow-unauthenticated \
@@ -97,12 +97,12 @@ gcloud run deploy mental-health-companion \
 
 1. **Create application**
 ```bash
-eb init -p docker mental-health-companion
+eb init -p docker innerglow
 ```
 
 2. **Create environment**
 ```bash
-eb create mental-health-companion-env
+eb create innerglow-env
 ```
 
 3. **Deploy**
@@ -121,9 +121,9 @@ az group create --name mental-health-rg --location eastus
 ```bash
 az container create \
   --resource-group mental-health-rg \
-  --name mental-health-companion \
-  --image mental-health-companion:latest \
-  --dns-name-label mental-health-companion \
+  --name innerglow \
+  --image innerglow:latest \
+  --dns-name-label innerglow \
   --ports 8000 8501
 ```
 

@@ -40,7 +40,7 @@ logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
 )
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 # Rate Limiter
 if HAS_SLOWAPI:

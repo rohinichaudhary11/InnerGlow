@@ -11,7 +11,7 @@ from fastapi import APIRouter
 from src.db import get_db
 from src.api.schemas import MoodLog
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api", tags=["Mood"])
 

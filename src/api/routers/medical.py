@@ -21,7 +21,7 @@ from src.api.services.symptoms import (
     default_emergency_contacts,
 )
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api", tags=["Medical"])
 

@@ -170,7 +170,7 @@ If you prefer Docker:
 
 ```bash
 # Build image
-docker build -t mental-health-companion .
+docker build -t innerglow .
 
 # Run with docker-compose
 docker-compose up

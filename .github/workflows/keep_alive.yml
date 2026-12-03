@@ -9,15 +9,20 @@ on:
 jobs:
   keep-awake:
     runs-on: ubuntu-latest
+    env:
+      BACKEND_URL: ${{ secrets.INNERGLOW_BACKEND_URL }}
+      FRONTEND_URL: ${{ secrets.INNERGLOW_FRONTEND_URL }}
     steps:
       - name: Ping Render Backend
+        if: ${{ env.BACKEND_URL != '' }}
         run: |
           echo "Pinging FastAPI backend on Render..."
-          BACKEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://ai-mental-health-companion-main.onrender.com/healthcheck)
+          BACKEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$BACKEND_URL/healthcheck")
           echo "Backend returned HTTP $BACKEND_STATUS"
 
-      - name: Ping Streamlit Cloud Frontend
+      - name: Ping InnerGlow frontend
+        if: ${{ env.FRONTEND_URL != '' }}
         run: |
-          echo "Pinging Streamlit Cloud frontend..."
-          FRONTEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" https://ai-mental-health-companionn.streamlit.app/)
+          echo "Pinging InnerGlow frontend..."
+          FRONTEND_STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$FRONTEND_URL/")
           echo "Frontend returned HTTP $FRONTEND_STATUS"

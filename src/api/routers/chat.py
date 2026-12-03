@@ -15,7 +15,7 @@ from src.api.schemas import ChatRequest, ChatResponse
 from src.api.services.crisis import detect_crisis
 from src.recommendations.engine import recommendation_engine
 
-logger = logging.getLogger("mental_health_api")
+logger = logging.getLogger("innerglow_api")
 
 router = APIRouter(prefix="/api", tags=["Chat"])
 

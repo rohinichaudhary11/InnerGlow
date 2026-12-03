@@ -11,7 +11,7 @@ tracking, private journaling, and gentle everyday wellbeing practices.
 
 An AI-powered full-stack wellbeing platform that combines emotion-aware conversations, private journaling, mood analytics, crisis-signal guidance, and practical self-care exercises in one supportive space. It is designed to help users reflect on patterns and access gentle, personalized guidance while clearly directing urgent concerns toward professional or emergency support.
 
-🌐 **Live application:** [Frontend UI](https://ai-mental-health-companionn.streamlit.app/) · [Backend API](https://ai-mental-health-companion-main.onrender.com) · [Swagger docs](https://ai-mental-health-companion-main.onrender.com/docs)
+🌐 **Live application:** Deploy the React frontend to Vercel and the FastAPI backend to Render using [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md).
 
 **[Key Features](#-key-features) · [Architecture](#️-architecture--workflow) · [Tech Stack](#️-tech-stack) · [Running Locally](#-running-locally) · [Repository Structure](#-repository-structure)**
 
@@ -79,7 +79,7 @@ A highly modular, router-based API located in `src/api/`.
 - **Database (`src/db/mongo.py`):** Motor (async MongoDB driver) handles asynchronous connections to MongoDB Atlas.
 
 ### 3. Database (MongoDB Atlas)
-Stores document data in 4 main collections within the `mental_health_companion` database:
+Stores document data in 4 main collections within the `innerglow` database:
 - `users`: Credentials and profiles.
 - `chat_history`: Therapist conversation logs with detected emotions.
 - `journal_entries`: User journal texts and analysis.
@@ -106,8 +106,8 @@ Want to run the project on your own machine? Follow these steps:
 
 ### 1. Clone and setup environment
 ```bash
-git clone https://github.com/rohinichaudhary11/ai-mental-health-companion.git
-cd ai-mental-health-companion
+git clone https://github.com/rohinichaudhary11/InnerGlow.git
+cd InnerGlow
 python -m venv venv
 
 # Windows
@@ -124,8 +124,8 @@ Create a `.env` file in the root directory based on `.env.example`:
 
 ```env
 # MongoDB Atlas connection string
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/mental_health_companion?retryWrites=true&w=majority&appName=Cluster0
-MONGODB_DB_NAME=mental_health_companion
+MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-url>/innerglow?retryWrites=true&w=majority&appName=Cluster0
+MONGODB_DB_NAME=innerglow
 
 # Authentication
 JWT_SECRET_KEY=your-secure-random-secret-key
