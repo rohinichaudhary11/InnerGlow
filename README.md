@@ -57,6 +57,18 @@ npm run dev
 
 Set `VITE_API_BASE_URL` in `frontend/.env` to the FastAPI URL. Build for deployment with `npm run build`; output is written to `frontend/dist/`.
 
+### Production deployment
+
+The recommended deployment is split across two services:
+
+| Part | Platform | Configuration |
+| --- | --- | --- |
+| React frontend | Vercel | Root directory `frontend`, build `npm run build`, output `dist` |
+| FastAPI backend | Render | `pip install -r requirements.txt`, then `python -m uvicorn src.api.main:app --host 0.0.0.0 --port $PORT` |
+| MongoDB | MongoDB Atlas | Set the production connection URI on Render |
+
+For Vercel, set `VITE_API_BASE_URL` to the deployed Render API URL. On Render, set `CORS_ORIGINS` to the Vercel deployment URL along with the MongoDB and JWT variables. See [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md) for the complete checklist.
+
 ### 1. Frontend (Streamlit UI)
 Located in `src/frontend/app.py`. It handles all user interactions, session management, and visual data plotting (using Plotly). It communicates exclusively with the FastAPI backend via RESTful HTTP calls.
 
