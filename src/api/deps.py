@@ -118,4 +118,5 @@ async def get_current_user(token: str = Depends(oauth2_scheme)) -> UserPublic:
         email=user_in_db.email,
         full_name=user_in_db.full_name,
         created_at=user_in_db.created_at,
+        preferences=user_in_db.preferences,
     )

@@ -6,7 +6,7 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 
 from src.db import get_db
 import src.api.state as state
@@ -19,6 +19,8 @@ from src.api.schemas import (
 )
 from src.api.routers.mood import MOOD_LOGS
 from src.api.routers.journal import JOURNAL_ENTRIES
+from src.api.deps import get_current_user
+from src.api.schemas import UserPublic
 
 logger = logging.getLogger("innerglow_api")
 
@@ -153,13 +155,13 @@ async def _compute_personalized_recommendations(
 
 
 @router.get("/recommendations/personalized", response_model=PersonalizedRecommendationsResponse)
-async def personalized_recommendations(user_id: str, timeframe_days: int = 30):
+async def personalized_recommendations(current_user: UserPublic = Depends(get_current_user), timeframe_days: int = 30):
     """
     Personalized recommendations based on stored mood logs and chat history.
     """
     try:
         return await _compute_personalized_recommendations(
-            user_id=user_id,
+            user_id=current_user.id,
             timeframe_days=timeframe_days,
         )
     except Exception as e:
@@ -171,7 +173,7 @@ async def personalized_recommendations(user_id: str, timeframe_days: int = 30):
 
 
 @router.get("/emotion-analysis", response_model=EmotionInsight)
-async def emotion_analysis(user_id: Optional[str] = None):
+async def emotion_analysis(current_user: UserPublic = Depends(get_current_user)):
     """
     Aggregate emotional insights from mood logs and journal entries.
     """
@@ -179,23 +181,18 @@ async def emotion_analysis(user_id: Optional[str] = None):
         db = get_db()
         mood_query: Dict[str, object] = {}
         journal_query: Dict[str, object] = {}
-        if user_id:
-            mood_query["user_id"] = user_id
-            journal_query["user_id"] = user_id
+        mood_query["user_id"] = current_user.id
+        journal_query["user_id"] = current_user.id
         mood_docs = await db["mood_logs"].find(mood_query).to_list(length=5000)
         journal_docs = await db["journal_entries"].find(journal_query).to_list(length=5000)
         logs = [MoodLog(**doc) for doc in mood_docs]
         entries = [JournalEntry(**doc) for doc in journal_docs]
     except Exception:
         logs = (
-            MOOD_LOGS
-            if user_id is None
-            else [log for log in MOOD_LOGS if log.user_id == user_id]
+            [log for log in MOOD_LOGS if log.user_id == current_user.id]
         )
         entries = (
-            JOURNAL_ENTRIES
-            if user_id is None
-            else [e for e in JOURNAL_ENTRIES if e.user_id == user_id]
+            [e for e in JOURNAL_ENTRIES if e.user_id == current_user.id]
         )
 
     from_date = None
@@ -232,7 +229,7 @@ async def emotion_analysis(user_id: Optional[str] = None):
         notes.append("You have built a consistent journaling habit—this is very helpful for reflection.")
 
     return EmotionInsight(
-        user_id=user_id,
+        user_id=current_user.id,
         from_date=from_date,
         to_date=to_date,
         top_emotions=emotion_counts,

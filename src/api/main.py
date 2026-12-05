@@ -26,6 +26,7 @@ from src.api.schemas import HealthResponse
 from src.api.services.demo_classifier import DemoClassifier
 from src.api.routers import (
     analytics_router,
+    activities_router,
     auth_router,
     chat_router,
     journal_router,
@@ -140,6 +141,7 @@ app.include_router(mood_router)
 app.include_router(journal_router)
 app.include_router(medical_router)
 app.include_router(analytics_router)
+app.include_router(activities_router)
 
 
 # ---------------------------------------------------------------------------

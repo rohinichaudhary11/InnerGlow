@@ -9,6 +9,7 @@ from src.api.routers.journal import router as journal_router
 from src.api.routers.chat import router as chat_router
 from src.api.routers.medical import router as medical_router
 from src.api.routers.analytics import router as analytics_router
+from src.api.routers.activities import router as activities_router
 
 __all__ = [
     "auth_router",
@@ -18,4 +19,5 @@ __all__ = [
     "chat_router",
     "medical_router",
     "analytics_router",
+    "activities_router",
 ]

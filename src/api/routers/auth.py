@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from typing import Dict
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from bson import ObjectId
+from pymongo import ReturnDocument
 
 from src.db import get_db
 from src.api.schemas import Token, UserCreate, UserPublic
@@ -90,3 +92,25 @@ async def read_current_user(current_user: UserPublic = Depends(get_current_user)
     Return the currently authenticated user's profile.
     """
     return current_user
+
+
+@router.patch("/preferences", response_model=UserPublic)
+async def update_preferences(preferences: Dict[str, object], current_user: UserPublic = Depends(get_current_user)):
+    """Persist non-sensitive account preferences for the signed-in user."""
+    result = await get_db()["users"].find_one_and_update(
+        {"_id": ObjectId(current_user.id)},
+        {"$set": {"preferences": preferences}},
+        return_document=ReturnDocument.AFTER,
+    )
+    if not result:
+        raise HTTPException(status_code=404, detail="Account not found.")
+    return UserPublic(id=str(result["_id"]), email=result["email"], full_name=result.get("full_name"), created_at=result["created_at"], preferences=result.get("preferences", {}))
+
+
+@router.delete("/account", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_account(current_user: UserPublic = Depends(get_current_user)):
+    """Delete the account and all first-party wellness records owned by it."""
+    db = get_db()
+    await db["users"].delete_one({"email": current_user.email})
+    for collection in ("mood_logs", "journal_entries", "chat_history", "activity_logs"):
+        await db[collection].delete_many({"user_id": current_user.id})

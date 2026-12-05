@@ -20,7 +20,10 @@ api.interceptors.response.use(
   },
 );
 
-export type User = { id: string; email: string; full_name?: string | null; created_at?: string };
+export type User = { id: string; email: string; full_name?: string | null; created_at?: string; preferences?: Record<string, unknown> };
+export type Mood = { id?: string; mood: string; score: number; note?: string | null; created_at: string; updated_at?: string };
+export type JournalEntry = { id?: string; title?: string | null; content: string; created_at: string; updated_at?: string };
+export type Activity = { id?: string; activity_type: string; duration_seconds: number; metadata?: Record<string, unknown>; created_at: string };
 export type ChatResponse = {
   status: string;
   reply?: string;
@@ -36,6 +39,8 @@ export const authApi = {
   signup: (payload: { email: string; password: string; full_name?: string }) => api.post<User>("/api/auth/signup", payload),
   login: (payload: { email: string; password: string }) => api.post<{ access_token: string }>("/api/auth/login", payload),
   me: () => api.get<User>("/api/auth/me"),
+  preferences: (preferences: Record<string, unknown>) => api.patch<User>("/api/auth/preferences", preferences),
+  deleteAccount: () => api.delete("/api/auth/account"),
 };
 
 export const wellnessApi = {
@@ -44,4 +49,14 @@ export const wellnessApi = {
   moods: (userId?: string) => api.get<{ items: Array<{ mood: string; emoji?: string; note?: string; created_at: string }> }>("/api/mood-log", { params: { user_id: userId, limit: 100 } }),
   journal: (content: string, userId?: string) => api.post("/api/journal", { content, user_id: userId }),
   recommendations: (userId: string) => api.get("/api/recommendations/personalized", { params: { user_id: userId } }),
+  moodEntries: (period?: string) => api.get<{ items: Mood[]; count: number }>("/api/mood-log", { params: { period, limit: 200 } }),
+  createMood: (payload: { mood: string; score: number; note?: string }) => api.post<Mood>("/api/mood-log", payload),
+  updateMood: (id: string, payload: { mood: string; score: number; note?: string }) => api.patch<Mood>(`/api/mood-log/${id}`, payload),
+  deleteMood: (id: string) => api.delete(`/api/mood-log/${id}`),
+  journalEntries: (search?: string) => api.get<{ items: JournalEntry[]; count: number }>("/api/journal/entries", { params: { search, limit: 200 } }),
+  createJournal: (payload: { title?: string; content: string }) => api.post("/api/journal", payload),
+  updateJournal: (id: string, payload: { title?: string; content: string }) => api.patch<JournalEntry>(`/api/journal/${id}`, payload),
+  deleteJournal: (id: string) => api.delete(`/api/journal/${id}`),
+  activities: () => api.get<{ items: Activity[]; count: number }>("/api/activities"),
+  recordActivity: (payload: { activity_type: string; duration_seconds: number; metadata?: Record<string, unknown> }) => api.post<Activity>("/api/activities", payload),
 };

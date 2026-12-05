@@ -77,11 +77,13 @@ class UserInDB(UserBase):
     id: Optional[str] = None
     hashed_password: str
     created_at: datetime
+    preferences: Dict[str, object] = Field(default_factory=dict)
 
 
 class UserPublic(UserBase):
     id: str
     created_at: datetime
+    preferences: Dict[str, object] = Field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -90,9 +92,16 @@ class UserPublic(UserBase):
 
 class MoodLabel(str, Enum):
     """High-level mood labels for tracking."""
-    VERY_LOW = "very_low"
-    LOW = "low"
+    HAPPY = "happy"
+    CALM = "calm"
+    EXCITED = "excited"
     NEUTRAL = "neutral"
+    SAD = "sad"
+    ANXIOUS = "anxious"
+    STRESSED = "stressed"
+    ANGRY = "angry"
+    VERY_LOW = "very_low"  # backwards-compatible values from the first release
+    LOW = "low"
     HIGH = "high"
     VERY_HIGH = "very_high"
 
@@ -101,11 +110,14 @@ class MoodLog(BaseModel):
     """Mood log entry for dashboard analytics."""
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
+    id: Optional[str] = None
     user_id: Optional[str] = Field(None, description="User identifier")
     mood: MoodLabel = Field(..., description="Overall mood score for the entry")
+    score: int = Field(5, ge=1, le=10, description="Mood rating from 1 to 10")
     emoji: Optional[str] = Field(None, description="Emoji representation")
     note: Optional[str] = Field(None, description="Optional free-text note")
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
 # ---------------------------------------------------------------------------
@@ -116,9 +128,22 @@ class JournalEntry(BaseModel):
     """Private mental health journal entry."""
     model_config = ConfigDict(arbitrary_types_allowed=True)
 
+    id: Optional[str] = None
     user_id: Optional[str] = Field(None, description="User identifier")
     title: Optional[str] = Field(None, description="Optional journal title")
     content: str = Field(..., min_length=1, max_length=4000)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class ActivityLog(BaseModel):
+    """A completed wellness studio activity owned by one user."""
+
+    id: Optional[str] = None
+    user_id: Optional[str] = None
+    activity_type: str = Field(..., min_length=1, max_length=80)
+    duration_seconds: int = Field(0, ge=0, le=86400)
+    metadata: Dict[str, object] = Field(default_factory=dict)
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 

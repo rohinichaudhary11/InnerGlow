@@ -6,12 +6,14 @@ import logging
 from datetime import datetime, timezone
 from typing import Dict, List, Optional
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
 
 from src.db import get_db
 import src.api.state as state
 from src.api.schemas import ChatRequest, ChatResponse
+from src.api.deps import get_current_user
+from src.api.schemas import UserPublic
 from src.api.services.crisis import detect_crisis
 from src.recommendations.engine import recommendation_engine
 
@@ -48,10 +50,11 @@ async def _get_recent_chat_messages(user_id: str, limit: int = CHAT_CONTEXT_LIMI
 
 
 @router.post("/chat")
-async def chat_therapist(request: ChatRequest):
+async def chat_therapist(request: ChatRequest, current_user: UserPublic = Depends(get_current_user)):
     """
     Chat endpoint for emotional support and CBT-guided dialogue.
     """
+    request.user_id = current_user.id
     if not state.model_loaded or state.classifier is None:
         raise HTTPException(
             status_code=503,
