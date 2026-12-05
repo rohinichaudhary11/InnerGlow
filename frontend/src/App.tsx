@@ -18,7 +18,13 @@ const firstName = (user: User) => user.full_name?.split(" ")[0] || "there";
 function App() {
   const [user, setUser] = useState<User | null>(null);
   const [checking, setChecking] = useState(true);
-  useEffect(() => { authApi.me().then((r) => setUser(r.data)).catch(() => undefined).finally(() => setChecking(false)); }, []);
+  useEffect(() => {
+    if (!sessionStorage.getItem("innerglow_token")) {
+      setChecking(false);
+      return;
+    }
+    authApi.me().then((r) => setUser(r.data)).catch(() => sessionStorage.removeItem("innerglow_token")).finally(() => setChecking(false));
+  }, []);
   if (checking) return <div className="loading-screen"><div className="brand-mark">✦</div><span>Loading your space…</span></div>;
   return <BrowserRouter><Toaster position="top-right" toastOptions={{ duration: 3400 }} /><Routes><Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <Landing />} /><Route path="/login" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage mode="login" onSuccess={setUser} />} /><Route path="/signup" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage mode="signup" onSuccess={setUser} />} /><Route element={user ? <AppShell user={user} onLogout={() => setUser(null)} /> : <Navigate to="/login" replace />}><Route path="/dashboard" element={<Dashboard user={user!} />} /><Route path="/companion" element={<Companion />} /><Route path="/mood-journal" element={<MoodJournal />} /><Route path="/studio" element={<WellnessStudio />} /><Route path="/daily-glow" element={<DailyGlow />} /><Route path="/growth" element={<GrowthJourney />} /><Route path="/affirmations" element={<Affirmations />} /><Route path="/reports" element={<Reports />} /><Route path="/safety" element={<SafetyCentre />} /><Route path="/profile" element={<Profile user={user!} onLogout={() => setUser(null)} />} /><Route path="/settings" element={<Profile user={user!} onLogout={() => setUser(null)} settingsOnly />} /></Route><Route path="*" element={<Navigate to={user ? "/dashboard" : "/"} replace />} /></Routes></BrowserRouter>;
 }
