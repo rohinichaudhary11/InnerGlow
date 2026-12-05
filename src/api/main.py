@@ -111,9 +111,22 @@ if HAS_SLOWAPI and limiter is not None:
 allowed_origins_env = os.getenv("CORS_ORIGINS", "*")
 allowed_origins = [o.strip() for o in allowed_origins_env.split(",") if o.strip()]
 
+# Keep the deployed frontend reachable even when CORS_ORIGINS is missing or
+# still contains an older Vercel URL. JSON POST requests (including signup)
+# trigger a browser preflight, so an incomplete allow-list makes the browser
+# report a generic network error before FastAPI receives the request.
+for origin in (
+    "https://inner-glow-rho.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+):
+    if origin not in allowed_origins:
+        allowed_origins.append(origin)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=allowed_origins if allowed_origins else ["*"],
+    allow_origin_regex=r"https://[a-z0-9-]+\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
