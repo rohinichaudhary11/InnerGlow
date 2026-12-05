@@ -10,6 +10,7 @@ from src.api.routers.chat import router as chat_router
 from src.api.routers.medical import router as medical_router
 from src.api.routers.analytics import router as analytics_router
 from src.api.routers.activities import router as activities_router
+from src.api.routers.goals import router as goals_router
 
 __all__ = [
     "auth_router",
@@ -20,4 +21,5 @@ __all__ = [
     "medical_router",
     "analytics_router",
     "activities_router",
+    "goals_router",
 ]

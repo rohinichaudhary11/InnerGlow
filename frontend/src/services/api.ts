@@ -24,6 +24,7 @@ export type User = { id: string; email: string; full_name?: string | null; creat
 export type Mood = { id?: string; mood: string; score: number; note?: string | null; created_at: string; updated_at?: string };
 export type JournalEntry = { id?: string; title?: string | null; content: string; created_at: string; updated_at?: string };
 export type Activity = { id?: string; activity_type: string; duration_seconds: number; metadata?: Record<string, unknown>; created_at: string };
+export type Goal = { id?: string; title: string; reason: string; duration_days: number; daily_action: string; progress: number; status: string; created_at: string; updated_at?: string };
 export type ChatResponse = {
   status: string;
   reply?: string;
@@ -59,4 +60,8 @@ export const wellnessApi = {
   deleteJournal: (id: string) => api.delete(`/api/journal/${id}`),
   activities: () => api.get<{ items: Activity[]; count: number }>("/api/activities"),
   recordActivity: (payload: { activity_type: string; duration_seconds: number; metadata?: Record<string, unknown> }) => api.post<Activity>("/api/activities", payload),
+  goals: () => api.get<{ items: Goal[]; count: number }>("/api/goals"),
+  createGoal: (payload: { title: string; reason?: string; duration_days: number; daily_action?: string }) => api.post<Goal>("/api/goals", payload),
+  updateGoal: (id: string, payload: { progress?: number; status?: string; title?: string; reason?: string; duration_days?: number; daily_action?: string }) => api.patch<Goal>(`/api/goals/${id}`, payload),
+  deleteGoal: (id: string) => api.delete(`/api/goals/${id}`),
 };

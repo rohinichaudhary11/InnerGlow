@@ -112,5 +112,5 @@ async def delete_account(current_user: UserPublic = Depends(get_current_user)):
     """Delete the account and all first-party wellness records owned by it."""
     db = get_db()
     await db["users"].delete_one({"email": current_user.email})
-    for collection in ("mood_logs", "journal_entries", "chat_history", "activity_logs"):
+    for collection in ("mood_logs", "journal_entries", "chat_history", "activity_logs", "goals"):
         await db[collection].delete_many({"user_id": current_user.id})
