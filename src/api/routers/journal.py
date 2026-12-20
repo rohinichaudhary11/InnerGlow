@@ -7,6 +7,7 @@ from typing import Dict, List
 from bson import ObjectId
 from pymongo import ReturnDocument
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from starlette.concurrency import run_in_threadpool
 
 import src.api.state as state
 from src.api.deps import get_current_user
@@ -85,7 +86,8 @@ async def save_journal(entry: JournalEntry, current_user: UserPublic = Depends(g
         result = await get_db()["journal_entries"].insert_one(document)
         document["_id"] = result.inserted_id
         all_entries = await _entries(current_user.id)
-        return {**_insight(all_entries).model_dump(), "entry": _public(document)}
+        insight = await run_in_threadpool(_insight, all_entries)
+        return {**insight.model_dump(), "entry": _public(document)}
     except Exception as exc:
         logger.error("Failed to save journal entry: %s", exc)
         raise HTTPException(status_code=503, detail="Unable to save your journal entry right now.")
