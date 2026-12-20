@@ -37,7 +37,7 @@ class EmotionClassifier:
         self.model.eval()
         
         # Load emotion mapping
-        self.idx_to_emotion = {
+        default_labels = {
             0: 'joy',
             1: 'sadness',
             2: 'anger',
@@ -45,6 +45,14 @@ class EmotionClassifier:
             4: 'disgust',
             5: 'surprise'
         }
+        configured_labels = getattr(self.model.config, "id2label", {}) or {}
+        self.idx_to_emotion = {
+            int(index): str(label).strip().lower()
+            for index, label in configured_labels.items()
+            if str(label).strip() and not str(label).upper().startswith("LABEL_")
+        } or default_labels
+        if len(self.idx_to_emotion) != int(self.model.config.num_labels):
+            self.idx_to_emotion = default_labels
         self.emotion_to_idx = {v: k for k, v in self.idx_to_emotion.items()}
         
         # Load config if available
@@ -69,6 +77,12 @@ class EmotionClassifier:
         Returns:
             Dictionary with prediction results
         """
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError("text must be a non-empty string")
+        if not 1 <= max_length <= 512:
+            raise ValueError("max_length must be between 1 and 512")
+        text = text.strip()
+
         # Tokenize
         encoding = self.tokenizer(
             text,
@@ -82,7 +96,7 @@ class EmotionClassifier:
         attention_mask = encoding['attention_mask'].to(self.device)
         
         # Predict
-        with torch.no_grad():
+        with torch.inference_mode():
             outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
             logits = outputs.logits
             probs = torch.softmax(logits, dim=1)
@@ -117,6 +131,14 @@ class EmotionClassifier:
         Returns:
             List of prediction dictionaries
         """
+        if not 1 <= max_length <= 512:
+            raise ValueError("max_length must be between 1 and 512")
+        if not texts:
+            return []
+        if any(not isinstance(text, str) or not text.strip() for text in texts):
+            raise ValueError("texts must contain only non-empty strings")
+        texts = [text.strip() for text in texts]
+
         # Tokenize batch
         encodings = self.tokenizer(
             texts,
@@ -130,7 +152,7 @@ class EmotionClassifier:
         attention_mask = encodings['attention_mask'].to(self.device)
         
         # Predict
-        with torch.no_grad():
+        with torch.inference_mode():
             outputs = self.model(input_ids=input_ids, attention_mask=attention_mask)
             logits = outputs.logits
             probs = torch.softmax(logits, dim=1)
