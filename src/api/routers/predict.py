@@ -8,6 +8,7 @@ from datetime import datetime, timezone
 from typing import List
 
 from fastapi import APIRouter, HTTPException
+from starlette.concurrency import run_in_threadpool
 
 import src.api.state as state
 from src.api.schemas import PredictionRequest, PredictionResponse
@@ -29,19 +30,12 @@ async def predict_emotion(request: PredictionRequest):
             detail="Model not loaded. Please ensure the model is trained and available.",
         )
 
-    text = request.text.strip()
-    if len(text) < 3:
-        raise HTTPException(
-            status_code=400,
-            detail="Input text must be at least 3 characters long.",
-        )
-
     try:
         start_time = time.time()
         logger.info("Prediction request received: text='%s'", text)
 
         # Predict emotion
-        prediction = state.classifier.predict(text, return_probs=True)
+        prediction = await run_in_threadpool(state.classifier.predict, request.text, True)
         max_confidence = max(prediction["probabilities"].values()) if prediction.get("probabilities") else prediction.get("confidence", 0.0)
         logger.info("Prediction max_confidence=%.4f", max_confidence)
 
@@ -100,14 +94,18 @@ async def predict_batch(texts: List[str]):
             detail="Model not loaded. Please ensure the model is trained and available.",
         )
 
+    if not texts:
+        raise HTTPException(status_code=400, detail="Batch must contain at least one text.")
     if len(texts) > 100:
         raise HTTPException(
             status_code=400,
             detail="Batch size too large. Maximum 100 texts per request.",
         )
+    if any(not isinstance(text, str) or not 3 <= len(text.strip()) <= 1000 for text in texts):
+        raise HTTPException(status_code=400, detail="Each text must contain between 3 and 1000 characters.")
 
     try:
-        predictions = state.classifier.predict_batch(texts)
+        predictions = await run_in_threadpool(state.classifier.predict_batch, [text.strip() for text in texts])
         results = []
 
         for pred in predictions:

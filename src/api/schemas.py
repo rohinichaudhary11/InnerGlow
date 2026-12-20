@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 from enum import Enum
 from typing import Dict, List, Optional
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 try:
     import email_validator  # noqa: F401
@@ -27,6 +27,14 @@ class PredictionRequest(BaseModel):
         min_length=1,
         max_length=1000,
     )
+
+    @field_validator("text")
+    @classmethod
+    def require_meaningful_text(cls, value: str) -> str:
+        normalized = value.strip()
+        if len(normalized) < 3:
+            raise ValueError("Input text must be at least 3 characters long.")
+        return normalized
 
 
 class PredictionResponse(BaseModel):
