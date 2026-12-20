@@ -4,6 +4,7 @@ Provides evidence-based suggestions tailored to each recognized emotion.
 """
 
 import random
+import hashlib
 from typing import Dict, List, Optional
 
 
@@ -94,14 +95,20 @@ class RecommendationEngine:
         Returns:
             Dictionary with recommendation and metadata
         """
-        emotion = emotion.lower()
+        emotion = emotion.strip().lower()
+        confidence = max(0.0, min(1.0, confidence)) if confidence is not None else None
         
         if emotion not in self.recommendations:
             # Default recommendation for unknown emotions
-            recommendation = random.choice(self.general_support)
+            choices = self.general_support
         else:
-            # Randomly select from available recommendations for this emotion
-            recommendation = random.choice(self.recommendations[emotion])
+            choices = self.recommendations[emotion]
+
+        # Stable per emotion/confidence bucket keeps refreshes from changing advice
+        # unexpectedly, while cycling naturally as confidence changes.
+        bucket = int((confidence or 0.0) * 10)
+        choice_index = int(hashlib.sha256(f"{emotion}:{bucket}".encode()).hexdigest(), 16) % len(choices)
+        recommendation = choices[choice_index]
         
         result = {
             'recommendation': recommendation,
@@ -113,8 +120,8 @@ class RecommendationEngine:
         if confidence is not None:
             if confidence < 0.6:
                 result['note'] = "The emotion detection had lower confidence. Consider reflecting on multiple possible emotions you might be experiencing."
-            elif confidence > 0.9:
-                result['note'] = "The emotion was detected with high confidence. This recommendation is specifically tailored to your current emotional state."
+            else:
+                result['note'] = "Emotion labels are estimates, not diagnoses. Keep only what feels useful to you."
         
         return result
     
