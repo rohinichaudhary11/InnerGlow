@@ -54,14 +54,14 @@ The production frontend is the React application in [`frontend/`](./frontend/). 
 
 ### Backend
 
-Requirements: Python 3.11+, Git, and a MongoDB connection for authenticated features.
+Requirements: Python 3.11+, Git, Node.js 18+, and a MongoDB connection for authenticated features. The API can start without MongoDB, but account-backed features need a working database.
 
 ```powershell
 git clone https://github.com/rohinichaudhary11/InnerGlow.git
 cd InnerGlow
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements-api.txt
+python -m pip install -r requirements-api.txt
 Copy-Item .env.example .env
 python -m uvicorn src.api.main:app --reload --host 127.0.0.1 --port 8000
 ```
@@ -113,7 +113,7 @@ See [`.env.example`](./.env.example) for the local template.
 
 ```powershell
 # Backend tests
-pytest -q
+python -m pytest -q
 
 # Frontend type-check and production build
 cd frontend
@@ -133,6 +133,7 @@ Before release, verify the health endpoint reports `database_connected: true`, t
 - [`RENDER_DEPLOYMENT.md`](./RENDER_DEPLOYMENT.md) — current Vercel + Render deployment checklist
 - [`DEPLOYMENT.md`](./DEPLOYMENT.md) — local, Docker, and production operations reference
 - [`docs_mongodb_schema.md`](./docs_mongodb_schema.md) — MongoDB collection notes
+- [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) — request flow, service boundaries, and local architecture
 
 ## Safety and privacy
 
