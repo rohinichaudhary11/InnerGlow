@@ -32,7 +32,7 @@ async def predict_emotion(request: PredictionRequest):
 
     try:
         start_time = time.time()
-        logger.info("Prediction request received: text='%s'", text)
+        logger.info("Prediction request received (characters=%s)", len(request.text))
 
         # Predict emotion
         prediction = await run_in_threadpool(state.classifier.predict, request.text, True)
