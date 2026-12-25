@@ -76,7 +76,8 @@ Keep `MONGODB_URI` and `JWT_SECRET_KEY` in Render's encrypted environment settin
 
 ## Troubleshooting
 
-- `database_connected: false` with authentication errors: verify the Atlas username, password, URL encoding, and database-user permissions.
+- `database_connected: false` with `bad auth` / `authentication failed`: update the Render `MONGODB_URI` with the current Atlas database-user credentials. URL-encode special characters in the password, then redeploy or restart the Render service. The health endpoint reports this as `degraded` until the credentials are accepted.
 - CORS errors: set `CORS_ORIGINS` to the exact Vercel origin and redeploy Render.
 - Frontend still calls localhost: set `VITE_API_BASE_URL` in Vercel and redeploy; then hard-refresh the browser.
+- Direct visits to `/signup` or `/login` require the committed `frontend/vercel.json` SPA rewrite; redeploy Vercel after pulling this change.
 - Render health check fails: inspect the service logs for dependency, model-loading, or port errors. The service must bind to `0.0.0.0` and `$PORT`.
